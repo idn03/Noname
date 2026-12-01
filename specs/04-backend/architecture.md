@@ -17,6 +17,8 @@ Keep authoritative live game state on the server. Clients submit player intentio
 
 Each connected player is associated with a server-issued identity. A reconnecting client may resume that identity while its session remains valid and the Host process is running. On connection or reconnection, send the player an authorized current view so a browser refresh can recover without making client state authoritative.
 
+When the Host runs behind container port mapping, its player invitation must use the Host machine's LAN address, not the container address.
+
 Disconnections must not crash the server or corrupt game state. Update lobby presence for other players. Do not promise recovery across a Host process restart unless the active game is explicitly persisted by a future requirement.
 
 ## Boundaries

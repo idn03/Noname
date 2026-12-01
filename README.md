@@ -28,14 +28,29 @@ Wi-Fi hoặc LAN.
 
 ## Cài đặt và chơi
 
+### Khởi động nhanh bằng Docker
+
+Cài và mở Docker Desktop, tải repo, rồi chạy trong Terminal:
+
+```sh
+./game-start
+```
+
+Lần đầu chạy sẽ tải image Node.js và các dependency của dự án; các lần sau
+Docker dùng lại image đã build. Dữ liệu trò chơi được lưu trong thư mục
+`.data/` trên máy Host. Mở `http://127.0.0.1:3000` để tạo phòng; người chơi
+khác dùng địa chỉ LAN và mã QR được in trong Terminal. Nếu máy có nhiều mạng
+hoặc tự dò sai địa chỉ, chạy `PLAYER_JOIN_HOST=192.168.1.20 ./game-start` với
+địa chỉ Wi-Fi/LAN của máy Host.
+
 ### Yêu cầu
 
-- Node.js 22 trở lên
-- pnpm 10.32.0
+- Chọn Docker: Docker Desktop đã cài và đang chạy.
+- Chạy trực tiếp không dùng Docker: Node.js 22 trở lên và pnpm 10.32.0.
 - 6–10 người chơi (không tính Host) trong cùng mạng Wi-Fi hoặc LAN; mỗi người
   chơi dùng một trình duyệt
 
-### Chạy trên máy Host
+### Chạy trực tiếp không dùng Docker
 
 ```sh
 git clone https://github.com/idn03/Noname.git
