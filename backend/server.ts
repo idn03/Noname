@@ -34,5 +34,8 @@ httpServer.listen(port, hostname, () => {
   const listener = httpServer.address();
   if (!listener || typeof listener === 'string') return;
   console.info(`Host control: http://127.0.0.1:${listener.port}`);
-  void printPlayerInvitation(playerJoinUrl(listener.address, listener.port), Boolean(process.stdout.isTTY));
+  void printPlayerInvitation(
+    playerJoinUrl(listener.address, listener.port, process.env.PLAYER_JOIN_HOST),
+    Boolean(process.stdout.isTTY),
+  );
 });

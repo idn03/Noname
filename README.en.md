@@ -27,14 +27,29 @@ controls the game; everyone connects from a browser over the same Wi-Fi or LAN.
 
 ## Install and play
 
+### Quick start with Docker
+
+Install and start Docker Desktop, clone the repository, then run in Terminal:
+
+```sh
+./game-start
+```
+
+The first run downloads the Node.js image and project dependencies. Later runs
+reuse the built image. Game data stays in the Host computer's `.data/`
+directory. Open `http://127.0.0.1:3000` to create a room; other players use the
+LAN address and QR code printed in Terminal. If the computer has multiple
+networks or automatic detection picks the wrong address, run
+`PLAYER_JOIN_HOST=192.168.1.20 ./game-start` with the Host's Wi-Fi/LAN address.
+
 ### Requirements
 
-- Node.js 22 or later
-- pnpm 10.32.0
+- Docker option: Docker Desktop installed and running.
+- Direct local run without Docker: Node.js 22 or later and pnpm 10.32.0.
 - 6–10 players (excluding the Host) on the same Wi-Fi or LAN, each with a
   browser
 
-### Run on the Host computer
+### Run directly without Docker
 
 ```sh
 git clone https://github.com/idn03/Noname.git

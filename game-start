@@ -1,0 +1,41 @@
+#!/bin/sh
+set -eu
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "Docker is required. Install and start Docker Desktop, then run ./game-start again." >&2
+  exit 1
+fi
+
+if ! docker info >/dev/null 2>&1; then
+  echo "Docker is not running. Start Docker Desktop, then run ./game-start again." >&2
+  exit 1
+fi
+
+find_lan_ip() {
+  case "$(uname -s)" in
+    Darwin)
+      default_interface=$(route -n get default 2>/dev/null | awk '/interface:/{print $2; exit}')
+      if [ -n "$default_interface" ]; then
+        ipconfig getifaddr "$default_interface" 2>/dev/null || true
+      fi
+      ;;
+    Linux)
+      ip route get 1.1.1.1 2>/dev/null | awk '{for (i=1; i<=NF; i++) if ($i == "src") {print $(i+1); exit}}'
+      ;;
+  esac
+}
+
+lan_ip=${PLAYER_JOIN_HOST:-$(find_lan_ip)}
+if [ -z "$lan_ip" ]; then
+  echo "Could not detect this computer's LAN address. Retry with PLAYER_JOIN_HOST set to its Wi-Fi/LAN IPv4 address." >&2
+  exit 1
+fi
+
+mkdir -p .data
+docker build -t noname:local .
+docker run --rm --init -it \
+  --name noname-host \
+  --publish 3000:3000 \
+  --env PLAYER_JOIN_HOST="$lan_ip" \
+  --volume "$PWD/.data:/app/.data" \
+  noname:local
