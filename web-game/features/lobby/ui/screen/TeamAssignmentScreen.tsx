@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import type { LobbyGameView } from '@shared/card-selection-contract';
 import { formatSelectionTime, useSelectionCountdown } from '@/features/game/hooks/use-selection-countdown';
@@ -15,7 +16,7 @@ export function TeamAssignmentScreen({ assignment, animateEntrance }: TeamAssign
   const time = useSelectionCountdown(remainingMs);
   const teamName = team === 'wolf' ? 'Sói' : 'Cừu';
   return <section className="relative z-[1] mx-auto grid min-h-dvh w-full max-w-[900px] content-center justify-items-center gap-8 px-6 py-12 text-center" aria-labelledby="team-assignment-title">
-    <img className="size-24 object-contain" src={`/assets/teams/${team}-icon.svg`} alt="" />
+    <Image width={96} height={96} className="size-24 object-contain" src={`/assets/teams/${team}-icon.svg`} alt="" />
     <div className={revealOnMount ? 'motion-safe:animate-[content-enter_320ms_ease-out_backwards]' : undefined}>
       <p className="m-0 mb-3 text-[#bd858a] font-type-body text-content font-bold tracking-[.16em]">ĐỘI CỦA BẠN</p>
       <h1 id="team-assignment-title" className="m-0 text-white font-type-page-title text-[length:clamp(var(--text-heading3),10vw,var(--text-heading1))] leading-none uppercase">Đội {teamName}</h1>

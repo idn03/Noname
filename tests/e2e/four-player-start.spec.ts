@@ -3,6 +3,7 @@ import { io, type Socket } from 'socket.io-client';
 import { LOBBY_EVENTS, type LobbyCommandReply } from '../../shared/lobby-contract';
 
 test('Host starts with four connected players after confirming', async ({ page, baseURL }, testInfo) => {
+  if (!baseURL) throw new Error('The browser test requires a configured baseURL.');
   const guests: Socket[] = [];
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -16,7 +17,7 @@ test('Host starts with four connected players after confirming', async ({ page, 
 
   try {
     for (let index = 0; index < 4; index++) {
-      const guest = io(baseURL!, { forceNew: true, autoConnect: false });
+      const guest = io(baseURL, { forceNew: true, autoConnect: false });
       guests.push(guest);
       await new Promise<void>((resolve, reject) => {
         guest.once('connect', resolve);
@@ -33,7 +34,7 @@ test('Host starts with four connected players after confirming', async ({ page, 
     guests[3].disconnect();
     await expect(start).toBeDisabled();
     // Disconnected places remain in the roster and cannot satisfy the start minimum.
-    const replacement = io(baseURL!, { forceNew: true, autoConnect: false });
+    const replacement = io(baseURL, { forceNew: true, autoConnect: false });
     guests.push(replacement);
     await new Promise<void>((resolve, reject) => {
       replacement.once('connect', resolve);
@@ -54,7 +55,7 @@ test('Host starts with four connected players after confirming', async ({ page, 
     await expect(page.getByRole('button', { name: 'TẠO', exact: true })).toBeVisible();
     expect(errors).toEqual([]);
   } finally {
-    guests.forEach((guest) => guest.disconnect());
+    guests.forEach((guest) => { guest.disconnect(); });
     await testInfo.attach('browser-errors', { body: JSON.stringify(errors), contentType: 'application/json' });
   }
 });
