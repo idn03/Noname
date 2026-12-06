@@ -1,3 +1,4 @@
+import { MIN_JOINING_PLAYERS } from '../shared/game-limits';
 import type { GameState } from '../game-engine/game-types';
 import { systemRandom, type RandomSource } from '../game-engine/randomness';
 import { bundledContent } from './db/bundled-content';
@@ -61,7 +62,7 @@ export class LobbySession {
     if (!this.isConnectedHost(actorId)) return 'NOT_AUTHORIZED';
     if (this.phase !== 'lobby' || this.ended) return 'SESSION_NOT_ACTIVE';
     const players = this.players.joiningPlayers().filter((player) => player.connected);
-    if (players.length < 6 || players.length > 10) return 'NOT_ENOUGH_PLAYERS';
+    if (players.length < MIN_JOINING_PLAYERS || players.length > 10) return 'NOT_ENOUGH_PLAYERS';
     if (players.length < 10 && !confirmLowPopulation) return 'START_REQUIRES_CONFIRMATION';
     const connectedPlayers = this.players.all().filter((player) => player.connected);
     const setup = prepareGameSetup(connectedPlayers, actorId, this.categories, this.random, this.isSandboxRoom,

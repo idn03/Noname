@@ -1,3 +1,4 @@
+import { MIN_JOINING_PLAYERS } from '../shared/game-limits';
 import { gameError } from './game-error';
 import type { GamePlayer } from './game-types';
 import { shuffled } from './randomness';
@@ -5,8 +6,8 @@ import type { PreparedGame, TeamPreparation } from './game-engine';
 
 export const prepareBalancedTeams: TeamPreparation = (players, random) => {
   const participants = players.filter((player) => !player.isHost);
-  if (participants.length < 6 || participants.length > 10) {
-    return gameError<PreparedGame>('INVALID_INPUT', 'A game requires 6–10 connected players.');
+  if (participants.length < MIN_JOINING_PLAYERS || participants.length > 10) {
+    return gameError<PreparedGame>('INVALID_INPUT', `A game requires ${MIN_JOINING_PLAYERS}–10 connected players.`);
   }
 
   const randomized = shuffled(participants, random);

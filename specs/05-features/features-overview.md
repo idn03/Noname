@@ -1,6 +1,6 @@
 # Feature Overview
 
-Noname V0 is a local multiplayer card game for 6–10 players. The Host runs the application, observes and manages the session, and is not part of the player roster. Players join through browsers on the same LAN or Wi-Fi network. The Host server owns the active session and authoritative game state.
+Noname V0 is a local multiplayer card game for 4–10 players. The Host runs the application, observes and manages the session, and is not part of the player roster. Players join through browsers on the same LAN or Wi-Fi network. The Host server owns the active session and authoritative game state.
 
 ## V0 Features
 

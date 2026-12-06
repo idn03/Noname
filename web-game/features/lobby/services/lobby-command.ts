@@ -1,3 +1,4 @@
+import { MIN_JOINING_PLAYERS } from '../../../../shared/game-limits';
 import type { Socket } from 'socket.io-client';
 import type { LOBBY_EVENTS, LobbyCommandReply, LobbyErrorCode } from '../../../../shared/lobby-contract';
 
@@ -40,7 +41,7 @@ export function errorText(code: LobbyErrorCode): string {
     SESSION_ALREADY_ACTIVE: 'Đã có một phòng đang hoạt động.',
     HOST_CREATION_LOCAL_ONLY: 'Chỉ có thể tạo phòng từ máy chủ trò chơi.',
     NOT_AUTHORIZED: 'Chỉ Chủ phòng được thực hiện thao tác này.',
-    NOT_ENOUGH_PLAYERS: 'Cần ít nhất 6 người chơi đang kết nối để bắt đầu.',
+    NOT_ENOUGH_PLAYERS: `Cần ít nhất ${MIN_JOINING_PLAYERS} người chơi đang kết nối để bắt đầu.`,
     START_REQUIRES_CONFIRMATION: 'Hãy xác nhận bắt đầu với ít hơn 10 người chơi.',
     SANDBOX_ROOM: 'Phòng Sandbox chỉ nhận người chơi giả lập, không nhận người chơi qua liên kết.',
     SESSION_NOT_ACTIVE: 'Phòng không còn hoạt động.',

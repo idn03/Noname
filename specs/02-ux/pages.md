@@ -17,7 +17,7 @@ On Host Home, reveal the rule headings and then their descriptions from below af
 
 ## Lobby
 
-Show the session status, joined-player list, and joined-player count against the 6–10 range, excluding the Host. Identify the Host separately and distinguish disconnected participants where relevant. In the Host view, show CHƠI and explain that starting below ten joined players requires confirmation; at least six joined players are required. Show “Xóa phòng này” for the Host to discard and recreate a room. Provide Host match-history and cancel-match actions in the shared footer. Keep Host footer actions raised clear of the viewport edge and browser safe area, reserving content space so they remain visible without scrolling at the target screen size. Reuse this placement on subsequent Host screens.
+Show the session status, joined-player list, and joined-player count against the 4–10 range, excluding the Host. Identify the Host separately and distinguish disconnected participants where relevant. In the Host view, show CHƠI and explain that starting below ten joined players requires confirmation; at least four joined players are required. Show “Xóa phòng này” for the Host to discard and recreate a room. Provide Host match-history and cancel-match actions in the shared footer. Keep Host footer actions raised clear of the viewport edge and browser safe area, reserving content space so they remain visible without scrolling at the target screen size. Reuse this placement on subsequent Host screens.
 
 ## Team Assignment and Card Selection
 

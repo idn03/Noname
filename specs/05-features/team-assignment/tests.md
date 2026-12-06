@@ -2,11 +2,11 @@
 
 ## Unit and Integration Coverage
 
-- Six players split into two teams of three; ten split into two teams of five.
-- Seven and nine players produce valid team sizes with the extra player on either team under controlled randomness.
+- Four players split into two teams of two; six split into two teams of three; ten split into two teams of five.
+- Five, seven, and nine players produce valid team sizes with the extra player on either team under controlled randomness.
 - Every eligible joining player appears in exactly one team; the Host is in neither team. Six players produce teams of three, and ten players produce teams of five.
 - Different controlled random inputs can produce different valid assignments.
-- Counts below 6 or above 10 joining players, excluding the Host, and invalid start phases are rejected without changing state.
+- Counts below 4 or above 10 joining players, excluding the Host, and invalid start phases are rejected without changing state.
 - Assigned teams remain unchanged through later game phases.
 
 ## Browser Flow Coverage
