@@ -33,6 +33,8 @@ record. This does not replace deterministic unit or integration tests.
 
 Inject or control randomness in Game Engine tests. Assert assignment and challenge-pool invariants rather than one arbitrary random result. Keep test database state isolated and reset it between tests. Do not use production player or game data in tests.
 
+Run browser tests sequentially while they share one application server and its single active room. Parallel execution requires isolated servers and room state for each worker.
+
 ## Test Quality
 
 - Test valid behavior and important invalid, stale, unauthorized, and wrong-phase actions.
