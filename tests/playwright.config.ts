@@ -4,6 +4,8 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   outputDir: '../test-results',
+  // Tests share a server with one active room; room broadcasts affect every browser.
+  workers: 1,
   use: {
     baseURL: process.env.NONAME_APP_URL ?? 'http://127.0.0.1:3000',
     ...devices['Desktop Chrome'],

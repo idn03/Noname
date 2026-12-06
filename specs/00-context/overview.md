@@ -42,9 +42,9 @@ The Host observes and manages the session but does not join either team or selec
 
 The target count of players joining the Host's room, excluding the Host, is:
 
-- Minimum: 6 joining players, excluding the Host.
+- Minimum: 4 joining players, excluding the Host.
 - Maximum: 10 joining players, excluding the Host.
-- The team roster contains 6 to 10 players, with 3 to 5 players per team. The Host is outside the roster.
+- The team roster contains 4 to 10 players, with 2 to 5 players per team. The Host is outside the roster.
 
 Teams are automatically assigned when the Host starts the game.
 

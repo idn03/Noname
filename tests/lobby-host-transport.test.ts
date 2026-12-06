@@ -28,7 +28,7 @@ describe('Host lobby transport', () => {
     const host = new FakeSocket('host', '127.0.0.1');
     harness.io.connect(host);
     host.trigger(LOBBY_EVENTS.hostCreate, {}, () => undefined);
-    const guests = Array.from({ length: 6 }, (_, index) => {
+    const guests = Array.from({ length: 4 }, (_, index) => {
       const guest = new FakeSocket(`guest-${index}`, '192.168.1.12');
       harness.io.connect(guest);
       guest.trigger(LOBBY_EVENTS.join, { name: `P${index}` }, () => undefined);

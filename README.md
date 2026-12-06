@@ -12,7 +12,7 @@ Wi-Fi hoặc LAN.
 
 ## Luật chơi
 
-- Một ván cần **6–10 người chơi**; Host điều khiển ván và không tính vào số
+- Một ván cần **4–10 người chơi**; Host điều khiển ván và không tính vào số
   người chơi.
 - Khi Host bắt đầu, máy chủ chia người chơi ngẫu nhiên và cân bằng vào đội Sói
   và đội Cừu.
@@ -47,7 +47,7 @@ hoặc tự dò sai địa chỉ, chạy `PLAYER_JOIN_HOST=192.168.1.20 ./game-s
 
 - Chọn Docker: Docker Desktop đã cài và đang chạy.
 - Chạy trực tiếp không dùng Docker: Node.js 22 trở lên và pnpm 10.32.0.
-- 6–10 người chơi (không tính Host) trong cùng mạng Wi-Fi hoặc LAN; mỗi người
+- 4–10 người chơi (không tính Host) trong cùng mạng Wi-Fi hoặc LAN; mỗi người
   chơi dùng một trình duyệt
 
 ### Chạy trực tiếp không dùng Docker

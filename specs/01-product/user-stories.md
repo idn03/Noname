@@ -10,7 +10,7 @@
 
 ## US-003 — Start Game
 
-**As the Host,** I want to start the game so all joined players can begin. **Acceptance:** Only the Host can start; at least 6 players must be connected; all joined players are assigned to a team and the Host observes.
+**As the Host,** I want to start the game so all joined players can begin. **Acceptance:** Only the Host can start; at least 4 players must be connected; all joined players are assigned to a team and the Host observes.
 
 ## US-004 — View My Team
 

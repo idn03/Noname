@@ -4,7 +4,7 @@
 
 - The game is a local multiplayer, turn-based card game.
 - A game session contains exactly two teams: **Wolf** and **Sheep**.
-- Support **6 to 10 joining players**. The Host is excluded from the player count and does not participate as a player.
+- Support **4 to 10 joining players**. The Host is excluded from the player count and does not participate as a player.
 - V0 is designed for players connected to the same LAN or Wi-Fi network.
 - Only one active game session may exist at a time.
 
@@ -26,7 +26,7 @@
 
 - Each team receives the same number of card slots as the smaller team has members.
 - Each card slot belongs to one player. If team sizes differ, the server designates one member of the larger team as slotless; that player cannot select a card and is excluded from selection readiness.
-- Each team normally has between 3 and 5 card slots.
+- Each team normally has between 2 and 5 card slots.
 - The number of game rounds is equal to the number of members on the team with fewer members.
 - Each team receives access to one more card category than its number of card slots.
 - Multiple cards from the same category may be selected.

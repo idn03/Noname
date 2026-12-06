@@ -11,7 +11,7 @@ controls the game; everyone connects from a browser over the same Wi-Fi or LAN.
 
 ## How to play
 
-- A game needs **6–10 players**. The Host runs the game and is not included in
+- A game needs **4–10 players**. The Host runs the game and is not included in
   the player count.
 - When the Host starts the game, the server randomly balances players between
   the Wolves and Sheep teams.
@@ -46,7 +46,7 @@ networks or automatic detection picks the wrong address, run
 
 - Docker option: Docker Desktop installed and running.
 - Direct local run without Docker: Node.js 22 or later and pnpm 10.32.0.
-- 6–10 players (excluding the Host) on the same Wi-Fi or LAN, each with a
+- 4–10 players (excluding the Host) on the same Wi-Fi or LAN, each with a
   browser
 
 ### Run directly without Docker

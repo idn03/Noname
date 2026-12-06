@@ -26,10 +26,10 @@ describe('Host lobby lifecycle', () => {
     expect(session.currentGameState()?.selectionStartedAtMs).toBe(now + 10_000);
   });
 
-  it('starts only with six connected players and requires confirmation below ten', () => {
+  it.each([4, 5, 6, 9])('starts with %i connected players after confirmation below ten', (count) => {
     const session = LobbySession.createForHost();
     const host = session.connectHost();
-    const guests = Array.from({ length: 6 }, (_, index) => session.join(`P${index}`));
+    const guests = Array.from({ length: count }, (_, index) => session.join(`P${index}`));
     const first = guests[0];
     if (typeof first === 'string') throw new Error('Expected player admission');
 
@@ -38,7 +38,7 @@ describe('Host lobby lifecycle', () => {
     const started = session.start(host.playerId, true);
     expect(started).toMatchObject({ lobby: { phase: 'started' } });
     if (typeof started === 'string') return;
-    expect(started.gameState.players).toHaveLength(6);
+    expect(started.gameState.players).toHaveLength(count);
     expect(started.gameState.players.every((player) => !player.isHost)).toBe(true);
     expect(session.currentGameState()).toEqual(started.gameState);
     expect(session.join('Late')).toBe('LOBBY_CLOSED');
@@ -47,7 +47,7 @@ describe('Host lobby lifecycle', () => {
   it('counts connected joining players, not the Host or disconnected places', () => {
     const session = LobbySession.createForHost();
     const host = session.connectHost();
-    const guests = Array.from({ length: 6 }, (_, index) => session.join(`P${index}`));
+    const guests = Array.from({ length: 4 }, (_, index) => session.join(`P${index}`));
     const first = guests[0];
     if (typeof first === 'string') throw new Error('Expected player admission');
     session.disconnect(first.playerId);

@@ -17,7 +17,7 @@ All V0 implementations should remain within these constraints unless a specifica
 
 ## Player Constraints
 
-- A game must support 6–10 joining players; the Host is excluded from this count and from the game roster.
+- A game must support 4–10 joining players; the Host is excluded from this count and from the game roster.
 - Every joining player must belong to exactly one team after team assignment.
 - The available teams are Wolf and Sheep.
 - Team assignment must occur automatically when the Host starts the game.
