@@ -20,7 +20,7 @@ export function HostChallengeTimer() {
     ? current
     : { ...current, seconds: adjustChallengeDuration(current.seconds, steps) });
 
-  return <div role="group" aria-label="Thời lượng thử thách" className="mt-auto flex w-fit flex-col items-center self-start pb-2 text-title1 text-white">
+  return <div role="group" aria-label="Thời lượng thử thách" className="pointer-events-auto absolute bottom-[clamp(3rem,6vh,4.5rem)] right-[clamp(14px,3vw,42px)] flex w-fit translate-y-5 flex-col items-center text-title1 text-white max-[760px]:bottom-[max(3rem,calc(env(safe-area-inset-bottom)+2rem))]">
     <div className="flex items-center justify-center gap-3">
       <Button variant="mobile" className="min-h-12 min-w-12 px-3 py-2 text-title1" type="button" aria-label="Tăng thời lượng thử thách" disabled={timer.running} onClick={() => adjust(1)}>+</Button>
       <output className="min-w-[4.5rem] text-center font-bold tabular-nums" aria-live={timer.running ? 'off' : 'polite'}>{formatChallengeDuration(timer.seconds)}</output>

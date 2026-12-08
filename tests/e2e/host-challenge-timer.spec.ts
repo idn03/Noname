@@ -21,9 +21,12 @@ test('Host sets challenge duration in thirty-second steps', async ({ page }, tes
   const management = page.getByRole('main', { name: 'Quản lý trận đấu' });
   await expect(management).toBeVisible({ timeout: 35_000 });
   const timerGroup = page.getByRole('group', { name: 'Thời lượng thử thách' });
-  await expect(timerGroup).toHaveCSS('position', 'static');
+  await expect(timerGroup).toHaveCSS('position', 'absolute');
   const desktopBox = await timerGroup.boundingBox();
-  expect(desktopBox && desktopBox.x < 640).toBe(true);
+  expect(desktopBox && desktopBox.x > 640).toBe(true);
+  const footer = page.getByRole('navigation', { name: 'Điều khiển trận đấu' });
+  const footerBox = await footer.boundingBox();
+  expect(desktopBox && footerBox && Math.abs(desktopBox.y + desktopBox.height - footerBox.y - footerBox.height) < 4).toBe(true);
   const timer = timerGroup.locator('output');
   const startTimer = page.getByRole('button', { name: 'Bắt đầu đếm', exact: true });
   await expect(timer).toHaveText('0:00');
@@ -44,7 +47,7 @@ test('Host sets challenge duration in thirty-second steps', async ({ page }, tes
 
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileBox = await timerGroup.boundingBox();
-  expect(mobileBox && mobileBox.x < 195).toBe(true);
+  expect(mobileBox && mobileBox.x + mobileBox.width <= 390).toBe(true);
   await expect(timerGroup).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   await expect(timerGroup).toHaveCSS('border-top-width', '0px');
   await page.screenshot({ path: testInfo.outputPath('host-challenge-timer-mobile.png'), fullPage: true });
