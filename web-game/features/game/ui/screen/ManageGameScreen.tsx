@@ -5,6 +5,7 @@ import { Button } from '@/components/shared/Button';
 import { GameCard } from '@/features/game/ui/components/GameCard';
 import { HostSelectionActions } from '@/features/game/ui/components/HostSelectionActions';
 
+import { HostChallengeTimer } from '../components/HostChallengeTimer';
 import type { RoundAward } from '../../hooks/use-round-presentation';
 import { RoundAwardCard, SheepImpact } from '../components/round-award-card';
 
@@ -22,7 +23,7 @@ export function ManageGameScreen({ award, game, players, pending, error, onOutco
       <section className="text-center max-[640px]:col-span-full max-[640px]:row-start-1" aria-label="Thử thách hiện tại">
         {award ? <div className="mx-auto mt-[22px] max-w-[200px] max-[640px]:mt-[14px] max-[640px]:w-36"><RoundAwardCard key={award.entry.round} award={award} /></div> : active ? <>
           <GameCard categoryId={active.attackCategoryId} categoryName={active.attackCategoryName} challengeCount={1} viewerRole="host" phase="turns" selectedChallenge={active.challenge} className="mx-auto mt-[22px] w-full max-w-[200px] max-[640px]:mt-[14px] max-[640px]:!w-36" />
-          {active.defenderId && <div className="mt-4 grid gap-4 max-[640px]:grid-cols-2"><Button variant="small" className="border-white/80 font-bold text-white" type="button" disabled={pending} onClick={() => onOutcome(active.round, true)}>Thành Công</Button><Button variant="small" className="border-white/80 font-bold text-white" type="button" disabled={pending} onClick={() => onOutcome(active.round, false)}>Thất Bại</Button></div>}
+          {active.defenderId && <><HostChallengeTimer key={active.round} /><div className="mt-4 grid gap-4 max-[640px]:grid-cols-2"><Button variant="small" className="border-white/80 font-bold text-white" type="button" disabled={pending} onClick={() => onOutcome(active.round, true)}>Thành Công</Button><Button variant="small" className="border-white/80 font-bold text-white" type="button" disabled={pending} onClick={() => onOutcome(active.round, false)}>Thất Bại</Button></div></>}
         </> : <p className="mt-8">Đội Sói đang chọn thẻ để tấn công.</p>}
         {error && <p className="text-center text-[#ffd1d4]" role="alert">{error}</p>}
       </section>
