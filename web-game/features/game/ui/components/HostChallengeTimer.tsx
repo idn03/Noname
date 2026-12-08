@@ -20,7 +20,8 @@ export function HostChallengeTimer() {
     ? current
     : { ...current, seconds: adjustChallengeDuration(current.seconds, steps) });
 
-  return <div role="group" aria-label="Thời lượng thử thách" className="pointer-events-auto absolute bottom-[clamp(3rem,6vh,4.5rem)] right-[clamp(14px,3vw,42px)] flex w-fit translate-y-5 flex-col items-center text-title1 text-white max-[760px]:bottom-[max(3rem,calc(env(safe-area-inset-bottom)+2rem))]">
+  return <fieldset className="pointer-events-auto absolute bottom-[clamp(3rem,6vh,4.5rem)] right-[clamp(14px,3vw,42px)] m-0 flex w-fit min-w-0 translate-y-5 flex-col items-center border-0 p-0 text-title1 text-white max-[760px]:bottom-[max(3rem,calc(env(safe-area-inset-bottom)+2rem))]">
+    <legend className="sr-only">Thời lượng thử thách</legend>
     <div className="flex items-center justify-center gap-3">
       <Button variant="mobile" className="min-h-12 min-w-12 px-3 py-2 text-title1" type="button" aria-label="Tăng thời lượng thử thách" disabled={timer.running} onClick={() => adjust(1)}>+</Button>
       <output className="min-w-[4.5rem] text-center font-bold tabular-nums" aria-live={timer.running ? 'off' : 'polite'}>{formatChallengeDuration(timer.seconds)}</output>
@@ -29,5 +30,5 @@ export function HostChallengeTimer() {
     <Button variant="mobile" className="mt-2 min-h-12 w-full px-3 py-2 text-content font-bold" type="button" disabled={timer.running || timer.seconds === 0} onClick={() => setTimer((current) => ({ ...current, running: true }))}>
       {timer.running ? 'Đang đếm…' : 'Bắt đầu đếm'}
     </Button>
-  </div>;
+  </fieldset>;
 }

@@ -24,6 +24,7 @@ down the selected duration once per second to zero.
   port 3000 remains available for their visual review.
 - UI test: intentionally not run at the user's request. The temporary test
   server started on port 3001 has been stopped.
+- Lint: `npx --yes @biomejs/biome@2.5.11 lint web-game/features/game/ui/components/HostChallengeTimer.tsx` passed.
 - Countdown unit checks and typecheck passed before the final placement-only
   change; rerun validation after the user finishes the requested visual review.
 - Review/validation completion checkpoint: pending user browser review.
