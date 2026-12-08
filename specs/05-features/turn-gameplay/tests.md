@@ -10,6 +10,7 @@
 - An attack with no remaining matching Sheep card resolves as undefended.
 - The defender is associated with the challenge; challenge selection uses the attack category and avoids repeats when alternatives remain.
 - Only the Host can record one outcome for the active challenge; duplicate or out-of-phase results are rejected.
+- The Host can adjust the active challenge duration by 30 seconds, cannot reduce it below zero, and can start a countdown that ends at zero.
 - Rounds advance exactly to the configured limit and no further attack is accepted afterward.
 
 ## Browser Flow Coverage
