@@ -28,24 +28,49 @@ Wi-Fi hoặc LAN.
 
 ## Cài đặt và chơi
 
-### Khởi động nhanh bằng Docker
+### Chạy bằng Docker
 
-Cài và mở Docker Desktop, tải repo, rồi chạy trong Terminal:
+1. **Tải và cài Docker Desktop.** Tải đúng phiên bản cho hệ điều hành và bộ
+   xử lý của máy từ [trang Docker Desktop](https://www.docker.com/products/docker-desktop/),
+   cài đặt rồi mở Docker Desktop. Chờ đến khi Docker báo đã chạy.
+   Trên Windows, bật WSL 2 và tích hợp Docker Desktop với bản phân phối Linux
+   bạn dùng trong WSL; xem [hướng dẫn WSL 2 của Docker](https://docs.docker.com/desktop/features/wsl/).
+2. **Tải mã nguồn trò chơi.** Chọn một trong hai cách:
 
-```sh
-./game-start
-```
+   - Nếu đã cài Git, mở Terminal (hoặc Terminal của WSL trên Windows) và chạy:
 
-Lần đầu chạy sẽ tải image Node.js và các dependency của dự án; các lần sau
-Docker dùng lại image đã build. Dữ liệu trò chơi được lưu trong thư mục
-`.data/` trên máy Host. Mở `http://127.0.0.1:3000` để tạo phòng; người chơi
-khác dùng địa chỉ LAN và mã QR được in trong Terminal. Nếu máy có nhiều mạng
-hoặc tự dò sai địa chỉ, chạy `PLAYER_JOIN_HOST=192.168.1.20 ./game-start` với
-địa chỉ Wi-Fi/LAN của máy Host.
+     ```sh
+     git clone https://github.com/idn03/Noname.git
+     cd Noname
+     ```
+
+   - Nếu chưa cài Git, [tải trực tiếp file ZIP của dự án](https://github.com/idn03/Noname/archive/refs/heads/main.zip),
+     rồi giải nén. Không cần cài Git khi dùng cách này.
+
+3. **Khởi động trò chơi.** Đảm bảo Docker Desktop vẫn đang chạy, sau đó chạy
+   Terminal trong thư mục dự án đã tải về (thư mục chứa file `game-start`):
+
+   ```sh
+   ./game-start
+   ```
+
+   Script kiểm tra Docker, dò địa chỉ LAN, build image và chạy máy chủ. Lần đầu
+   Docker tải image Node.js và cài dependency nên có thể mất vài phút. Giữ
+   Terminal mở trong khi chơi.
+4. **Mở phòng và mời người chơi.** Trên máy Host, mở
+   `http://127.0.0.1:3000`. Người chơi khác kết nối cùng Wi-Fi/LAN bằng cách
+   quét mã QR hoặc mở địa chỉ LAN được in trong Terminal. Nếu máy có nhiều
+   mạng và tự dò sai địa chỉ, dừng script rồi chạy lại với địa chỉ LAN của
+   Host, ví dụ `PLAYER_JOIN_HOST=192.168.1.20 ./game-start`. Nếu chạy trong WSL
+   trên Windows, lấy IPv4 của adapter Wi-Fi trên Windows bằng lệnh `ipconfig`
+   trong PowerShell rồi dùng địa chỉ đó cho `PLAYER_JOIN_HOST`.
+5. **Dừng máy chủ.** Nhấn `Ctrl+C` trong Terminal. Dữ liệu trò chơi vẫn được
+   lưu trong thư mục `.data/` trên máy Host.
 
 ### Yêu cầu
 
-- Chọn Docker: Docker Desktop đã cài và đang chạy.
+- Chọn Docker: Docker Desktop đã cài và đang chạy; trên Windows cần WSL 2 khi
+  chạy script từ WSL.
 - Chạy trực tiếp không dùng Docker: Node.js 22 trở lên và pnpm 10.32.0.
 - 4–10 người chơi (không tính Host) trong cùng mạng Wi-Fi hoặc LAN; mỗi người
   chơi dùng một trình duyệt

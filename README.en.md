@@ -27,24 +27,53 @@ controls the game; everyone connects from a browser over the same Wi-Fi or LAN.
 
 ## Install and play
 
-### Quick start with Docker
+### Run with Docker
 
-Install and start Docker Desktop, clone the repository, then run in Terminal:
+1. **Download and install Docker Desktop.** Get the installer for your
+   operating system and processor from the [Docker Desktop download page](https://www.docker.com/products/docker-desktop/).
+   Install it, open Docker Desktop, and wait until Docker is running. On
+   Windows, enable WSL 2 and Docker Desktop integration for your Linux
+   distribution; see [Docker's WSL 2 guide](https://docs.docker.com/desktop/features/wsl/).
+2. **Download the game source.** Choose either option:
 
-```sh
-./game-start
-```
+   - If Git is installed, open Terminal (or your WSL terminal on Windows) and
+     run:
 
-The first run downloads the Node.js image and project dependencies. Later runs
-reuse the built image. Game data stays in the Host computer's `.data/`
-directory. Open `http://127.0.0.1:3000` to create a room; other players use the
-LAN address and QR code printed in Terminal. If the computer has multiple
-networks or automatic detection picks the wrong address, run
-`PLAYER_JOIN_HOST=192.168.1.20 ./game-start` with the Host's Wi-Fi/LAN address.
+     ```sh
+     git clone https://github.com/idn03/Noname.git
+     cd Noname
+     ```
+
+   - If Git is not installed, [download the project ZIP directly](https://github.com/idn03/Noname/archive/refs/heads/main.zip)
+     and extract it. You do not need Git for this option.
+
+3. **Start the game.** Make sure Docker Desktop is still running, then run the
+   following command from a Terminal opened in the downloaded project folder
+   (the folder containing `game-start`):
+
+   ```sh
+   ./game-start
+   ```
+
+   The script checks Docker, detects the Host's LAN address, builds the image,
+   and starts the server. The first build downloads the Node.js image and
+   installs dependencies, so it can take a few minutes. Keep Terminal open
+   while playing.
+4. **Open the room and invite players.** On the Host computer, open
+   `http://127.0.0.1:3000`. Other players on the same Wi-Fi/LAN can scan the QR
+   code or open the LAN address printed in Terminal. If the computer has
+   multiple networks and automatic detection picks the wrong address, stop the
+   script and run it again with the Host's LAN address, for example
+   `PLAYER_JOIN_HOST=192.168.1.20 ./game-start`. If you are running from WSL on
+   Windows, get the Wi-Fi adapter's IPv4 address with `ipconfig` in PowerShell
+   and use it for `PLAYER_JOIN_HOST`.
+5. **Stop the server.** Press `Ctrl+C` in Terminal. Game data remains in the
+   Host computer's `.data/` directory.
 
 ### Requirements
 
-- Docker option: Docker Desktop installed and running.
+- Docker option: Docker Desktop installed and running; Windows users need WSL 2
+  when running the script from WSL.
 - Direct local run without Docker: Node.js 22 or later and pnpm 10.32.0.
 - 4–10 players (excluding the Host) on the same Wi-Fi or LAN, each with a
   browser
