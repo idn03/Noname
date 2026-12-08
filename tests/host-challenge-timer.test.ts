@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { adjustChallengeDuration, formatChallengeDuration } from '../web-game/features/game/ui/components/challenge-duration';
+import { adjustChallengeDuration, formatChallengeDuration, tickChallengeDuration } from '../web-game/features/game/ui/components/challenge-duration';
 
 describe('Host challenge duration adjustment', () => {
   it('changes the duration by thirty seconds per press', () => {
@@ -15,5 +15,11 @@ describe('Host challenge duration adjustment', () => {
   it('formats minutes without a leading zero and seconds with two digits', () => {
     expect(formatChallengeDuration(0)).toBe('0:00');
     expect(formatChallengeDuration(90)).toBe('1:30');
+  });
+
+  it('counts down by one second and stops at zero', () => {
+    expect(tickChallengeDuration(60)).toBe(59);
+    expect(tickChallengeDuration(1)).toBe(0);
+    expect(tickChallengeDuration(0)).toBe(0);
   });
 });

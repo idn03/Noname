@@ -1,16 +1,33 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/shared/Button';
-import { adjustChallengeDuration, formatChallengeDuration } from './challenge-duration';
+import { adjustChallengeDuration, formatChallengeDuration, tickChallengeDuration } from './challenge-duration';
 
 export function HostChallengeTimer() {
-  const [durationSeconds, setDurationSeconds] = useState(0);
-  const adjust = (steps: number) => setDurationSeconds((seconds) => adjustChallengeDuration(seconds, steps));
+  const [timer, setTimer] = useState({ seconds: 0, running: false });
 
-  return <div role="group" aria-label="Thời lượng thử thách" className="mt-4 flex items-center justify-center gap-3 text-title1">
-    <Button variant="mobile" className="min-h-12 min-w-12 px-3 py-2 text-title1" type="button" aria-label="Tăng thời lượng thử thách" onClick={() => adjust(1)}>+</Button>
-    <output className="min-w-[4.5rem] text-center font-bold tabular-nums" aria-live="polite">{formatChallengeDuration(durationSeconds)}</output>
-    <Button variant="mobile" className="min-h-12 min-w-12 px-3 py-2 text-title1" type="button" aria-label="Giảm thời lượng thử thách" disabled={durationSeconds === 0} onClick={() => adjust(-1)}>−</Button>
+  useEffect(() => {
+    if (!timer.running) return;
+    const interval = window.setInterval(() => setTimer((current) => {
+      const seconds = tickChallengeDuration(current.seconds);
+      return { seconds, running: seconds > 0 };
+    }), 1000);
+    return () => window.clearInterval(interval);
+  }, [timer.running]);
+
+  const adjust = (steps: number) => setTimer((current) => current.running
+    ? current
+    : { ...current, seconds: adjustChallengeDuration(current.seconds, steps) });
+
+  return <div role="group" aria-label="Thời lượng thử thách" className="mt-auto flex w-fit flex-col items-center self-start pb-2 text-title1 text-white">
+    <div className="flex items-center justify-center gap-3">
+      <Button variant="mobile" className="min-h-12 min-w-12 px-3 py-2 text-title1" type="button" aria-label="Tăng thời lượng thử thách" disabled={timer.running} onClick={() => adjust(1)}>+</Button>
+      <output className="min-w-[4.5rem] text-center font-bold tabular-nums" aria-live={timer.running ? 'off' : 'polite'}>{formatChallengeDuration(timer.seconds)}</output>
+      <Button variant="mobile" className="min-h-12 min-w-12 px-3 py-2 text-title1" type="button" aria-label="Giảm thời lượng thử thách" disabled={timer.running || timer.seconds === 0} onClick={() => adjust(-1)}>−</Button>
+    </div>
+    <Button variant="mobile" className="mt-2 min-h-12 w-full px-3 py-2 text-content font-bold" type="button" disabled={timer.running || timer.seconds === 0} onClick={() => setTimer((current) => ({ ...current, running: true }))}>
+      {timer.running ? 'Đang đếm…' : 'Bắt đầu đếm'}
+    </Button>
   </div>;
 }
