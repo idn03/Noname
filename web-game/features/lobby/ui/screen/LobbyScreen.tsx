@@ -108,6 +108,7 @@ export default function LobbyScreen() {
     {isLocalHost === false && !lobby?.game && <>
       {comingSoon && <p className="fixed z-[11] right-4 bottom-[max(84px,calc(env(safe-area-inset-bottom)+56px))] left-4 m-0 text-white font-type-body text-content leading-[1.4] text-center" role="status">{comingSoon} · Sắp ra mắt</p>}
       <PlayerBottomNav enteringHome={!currentPlayer}
+        onOpenCards={() => { setComingSoon(''); router.push('/cards'); }}
         onOpenWolf={() => { setComingSoon(''); router.push('/wolf-team'); }}
         onOpenSheep={() => { setComingSoon(''); router.push('/sheep-team'); }}
         onComingSoon={(item) => setComingSoon(item)}
