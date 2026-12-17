@@ -4,7 +4,8 @@ test('card catalog shows categories and their challenge lists', async ({ page })
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/cards');
 
-  await expect(page.getByRole('heading', { name: 'Thẻ bài' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'THẺ BÀI' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Quay lại/ })).toHaveCount(0);
   const musicCard = page.getByRole('button', { name: /Thẻ Âm Nhạc/ });
   await expect(musicCard).toBeVisible();
   await musicCard.click();
