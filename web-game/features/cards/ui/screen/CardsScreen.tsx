@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { CardCategoryView } from '@shared/card-selection-contract';
-import { PlayerCardCarousel } from '@/features/game/ui/components/PlayerCardCarousel';
+import { PlayerCardCarousel } from '@/components/shared/PlayerCardCarousel';
 import { RuneField } from '@/components/shared/RuneField';
 
 interface CardsScreenProps {

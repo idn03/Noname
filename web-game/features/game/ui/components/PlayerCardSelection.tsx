@@ -6,7 +6,7 @@ import { PressableText } from '@/components/shared/PressableText';
 import type { PlayerCardSelectionView } from '../../../../../shared/card-selection-contract';
 import { useSelectionCountdown, formatSelectionTime } from '../../hooks/use-selection-countdown';
 import { useCardSelectionDraft } from '../../hooks/use-card-selection-draft';
-import { PlayerCardCarousel } from './PlayerCardCarousel';
+import { PlayerCardCarousel } from '@/components/shared/PlayerCardCarousel';
 
 interface PlayerCardSelectionProps {
   selection: PlayerCardSelectionView;

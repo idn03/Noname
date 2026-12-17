@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { CardCategoryView } from '../../../../../shared/card-selection-contract';
+import type { CardCategoryView } from '@shared/card-selection-contract';
 import { GameCard } from './GameCard';
 
 interface PlayerCardCarouselProps {
