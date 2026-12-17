@@ -5,7 +5,7 @@ Visual frame links and shared presentation guidance are in
 
 ## Cards
 
-The Card icon on player Home and Lobby opens CardsScreen. Place the uppercase THẺ BÀI title and its subtitle at the top, without an on-screen back link. Show the bundled card categories in the same carousel and artwork style as card selection. Pressing a card opens a bottom sheet with that category's challenge list for reading only. The catalog is informational and does not expose a live session subset or selection state.
+The Card icon on player Home and Lobby opens CardsScreen. Use the same rounded player background frame as Home and Lobby. Place the uppercase THẺ BÀI title and its subtitle at the top, without an on-screen back link. Show the bundled card categories in the same carousel and artwork style as card selection. Pressing a card opens a bottom sheet with that category's challenge list for reading only. The catalog is informational and does not expose a live session subset or selection state.
 
 ## Join
 

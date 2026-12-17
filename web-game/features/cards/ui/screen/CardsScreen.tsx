@@ -12,7 +12,7 @@ interface CardsScreenProps {
 export function CardsScreen({ categories }: CardsScreenProps) {
   const [activeCategoryId, setActiveCategoryId] = useState(categories[0]?.id ?? '');
 
-  return <div className="relative isolate mx-auto min-h-dvh w-[min(100%,402px)] overflow-hidden bg-[linear-gradient(180deg,#722f37_0%,#57272d_54%,#080607_100%)] text-white">
+  return <div className="relative isolate mx-auto min-h-dvh w-[min(100%,402px)] overflow-hidden rounded-[8px] bg-[linear-gradient(180deg,#722f37_0%,#57272d_54%,#080607_100%)] text-white">
     <RuneField density="player" />
     <main className="relative z-[1] flex min-h-dvh flex-col pt-[max(2rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))]" aria-labelledby="cards-title">
       <header className="px-5">
