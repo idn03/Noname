@@ -26,7 +26,7 @@ export function GameCardChallengeSheet({
   const descriptionId = useId();
   return <Sheet open={open} onOpenChange={onOpenChange}>
     <SheetContent side="bottom" className="gap-0 border-b-0 pt-2 pr-0 pb-[max(24px,env(safe-area-inset-bottom))] pl-0" aria-describedby={descriptionId}>
-      <SheetHeader>
+      <SheetHeader className="pt-3">
         <SheetTitle className="block m-0 px-11 text-center text-title1 leading-[1.15] font-bold">{readOnly ? 'Danh sách thử thách' : 'Chọn thử thách'}</SheetTitle>
         <SheetDescription id={descriptionId} className="m-0 block text-center text-content text-[#6c6666]">
           {categoryName} · {challenges.length} thử thách
