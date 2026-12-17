@@ -48,6 +48,7 @@ test('Host starts with four connected players after confirming', async ({ page, 
     await page.screenshot({ path: testInfo.outputPath('four-player-confirmation.png') });
     await page.getByRole('button', { name: 'Xác nhận', exact: true }).click();
     await expect(page.locator('[data-team-roster="wolf"] li')).toHaveCount(2);
+    await expect(page.locator('[data-team-roster="wolf"]')).toHaveCSS('color', 'rgb(0, 0, 0)');
     await expect(page.locator('[data-team-roster="sheep"] li')).toHaveCount(2);
     await page.screenshot({ path: testInfo.outputPath('two-players-per-team.png') });
     await page.getByRole('button', { name: 'Hủy trận', exact: true }).click();
