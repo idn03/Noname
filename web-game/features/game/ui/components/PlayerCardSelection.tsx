@@ -6,7 +6,7 @@ import { PressableText } from '@/components/shared/PressableText';
 import type { PlayerCardSelectionView } from '../../../../../shared/card-selection-contract';
 import { useSelectionCountdown, formatSelectionTime } from '../../hooks/use-selection-countdown';
 import { useCardSelectionDraft } from '../../hooks/use-card-selection-draft';
-import { PlayerCardCarousel } from './PlayerCardCarousel';
+import { PlayerCardCarousel } from '@/components/shared/PlayerCardCarousel';
 
 interface PlayerCardSelectionProps {
   selection: PlayerCardSelectionView;
@@ -67,7 +67,7 @@ export function PlayerCardSelection({ selection, connected, pending, error, onSu
     {!selection.hasCardSlot ? <section className="mx-4 my-8 max-w-[36rem] border border-white/40 rounded-2xl bg-black/20 p-8 text-center" role="status">
       <h2 className="font-type-result-title text-title1 font-medium">Bạn không có thẻ cá nhân trong vòng này</h2><p className="text-[#c2c2b8] text-subtitle">Hãy chờ các thành viên có thẻ hoàn tất lựa chọn.</p>
     </section> : <>
-      <PlayerCardCarousel categories={selection.categories} role={selection.team} activeCategoryId={activeCategoryId} initialCategoryId={selection.ownCard?.categoryId}
+      <PlayerCardCarousel categories={selection.categories} viewerTeam={selection.team} activeCategoryId={activeCategoryId} initialCategoryId={selection.ownCard?.categoryId}
         confirmedCategoryId={selection.ownCard?.submitted ? selection.ownCard.categoryId : undefined}
         draftCategoryId={draft?.categoryId} draftChallengeId={draft?.challengeId} locked={selectionLocked} disabled={!connected || pending}
         onFocusCategory={focusCategory} onSelectCategory={selectCategory} onSelectChallenge={selectChallenge}

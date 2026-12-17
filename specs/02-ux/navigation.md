@@ -7,7 +7,8 @@ V0 is a single-session game with phase-based screens rather than a multi-section
 ## Main Destinations
 
 - **HomeScreen:** Create a room as Host without entering a name, join an existing room as a player, or resume a valid player session. Holding TẠO for three seconds creates a Sandbox room for Playwright Test.
-- **Player HomeScreen tabs:** Show Book, Card, Wolf, and Sheep icon actions. Book and Card announce that they are coming soon. Wolf and Sheep open their team instruction views.
+- **Player HomeScreen and LobbyScreen tabs:** Show Book, Card, Wolf, and Sheep icon actions. Book announces that it is coming soon. Card opens the informational CardsScreen; Wolf and Sheep open their team instruction views.
+- **CardsScreen:** Browse the bundled card categories in a carousel and open a card to read its challenge list. Browser navigation returns to the originating HomeScreen or LobbyScreen. This informational catalog does not change the game session.
 - **Team rules:** Read the team-specific rules from Join and use browser navigation to return to Join. These are informational views and do not reveal private session state.
 - **LobbyScreen:** View player presence and, for the Host, start, delete-room, match-history, and cancel-match controls.
 - **Team Assignment:** View the assigned teams for 10 seconds after the Host starts. The Host sees team formation; each player sees only their own team and the remaining preparation time.

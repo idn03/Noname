@@ -1,5 +1,5 @@
 import type { LobbyGameView } from '../../../../../shared/card-selection-contract';
-import { GameCard } from './GameCard';
+import { GameCard } from '@/components/shared/GameCard';
 
 export function SelectionWaiting({ game }: { game: Extract<LobbyGameView, { phase: 'turns'; role: 'player' }> }) {
   return <main className="relative z-[1] w-full max-w-[42rem] border border-[rgb(239_228_199/.22)] rounded-3xl bg-[rgb(13_18_17/.92)] p-12 text-center text-[#f3eee2] shadow-[0_24px_80px_rgb(0_0_0/.28)] max-[640px]:rounded-2xl max-[640px]:p-4" aria-labelledby="selection-waiting-title">

@@ -8,7 +8,7 @@ export interface GameCardProps {
   categoryName: string;
   challengeCount: number;
   viewerRole: 'wolf' | 'sheep' | 'host';
-  phase: 'selection' | 'turns' | 'results';
+  phase: 'selection' | 'turns' | 'results' | 'catalog';
   challenges?: readonly GameCardChallenge[];
   selectedChallenge?: GameCardChallenge;
   isActive?: boolean;
@@ -47,10 +47,11 @@ export function GameCard({
   const [flipped, setFlipped] = useState(false);
   const canChoose = phase === 'selection' && viewerRole !== 'host' && !disabled
     && (viewerRole === 'wolf' ? Boolean(onSelectChallenge) : Boolean(onSelectCategory));
-  const canFlip = phase !== 'selection' && Boolean(selectedChallenge);
+  const canFlip = phase !== 'selection' && phase !== 'catalog' && Boolean(selectedChallenge);
+  const canBrowse = phase === 'catalog' && !disabled;
 
   function activateCard() {
-    if (canChoose && viewerRole === 'wolf') { onOpenChallengeSheet?.(); setSheetOpen(true); }
+    if (canBrowse || (canChoose && viewerRole === 'wolf')) { onOpenChallengeSheet?.(); setSheetOpen(true); }
     else if (canChoose) onSelectCategory?.();
     else if (canFlip) setFlipped((value) => !value);
   }
@@ -64,13 +65,13 @@ export function GameCard({
 
   return <>
     <button
-      className={`relative block aspect-[5/8] w-full max-w-[200px] overflow-visible rounded-[12px] border-0 bg-transparent p-0 text-black [perspective:1000px] [-webkit-tap-highlight-color:transparent] disabled:opacity-100 ${canChoose || canFlip ? 'cursor-pointer' : 'cursor-default'} focus-visible:outline-[3px] focus-visible:outline-white focus-visible:outline-offset-[5px] ${className}`}
+      className={`relative block aspect-[5/8] w-full max-w-[200px] overflow-visible rounded-[12px] border-0 bg-transparent p-0 text-black [perspective:1000px] [-webkit-tap-highlight-color:transparent] disabled:opacity-100 ${canChoose || canFlip || canBrowse ? 'cursor-pointer' : 'cursor-default'} focus-visible:outline-[3px] focus-visible:outline-white focus-visible:outline-offset-[5px] ${className}`}
       type="button"
       aria-label={cardLabel(categoryName, challengeCount, selectedChallenge, flipped)}
       title={canFlip ? flipped ? 'Nhấn để lật lại' : 'Nhấn để xem thử thách' : undefined}
-      aria-haspopup={canChoose && viewerRole === 'wolf' ? 'dialog' : undefined}
+      aria-haspopup={canBrowse || (canChoose && viewerRole === 'wolf') ? 'dialog' : undefined}
       aria-pressed={phase === 'selection' ? isSelected : canFlip ? flipped : undefined}
-      disabled={disabled || (!canChoose && !canFlip)}
+      disabled={disabled || (!canChoose && !canFlip && !canBrowse)}
       onClick={activateCard}
     >
         <span className={`absolute inset-0 block [transform-style:preserve-3d] transition-transform duration-500 [transition-timing-function:cubic-bezier(.2,.72,.18,1)] motion-reduce:transition-none ${flipped ? '[transform:rotateY(180deg)]' : ''}`}>
@@ -88,7 +89,7 @@ export function GameCard({
         </span>
       </span>
     </button>
-    {canChoose && <GameCardChallengeSheet
+    {(canChoose || canBrowse) && <GameCardChallengeSheet
       open={sheetOpen}
       categoryName={categoryName}
       challenges={challenges}
@@ -96,6 +97,7 @@ export function GameCard({
       onOpenChange={setSheetOpen}
       onChoose={chooseChallenge}
       onClear={() => { onClearChallenge?.(); setSheetOpen(false); }}
+      readOnly={canBrowse}
     />}
   </>;
 }

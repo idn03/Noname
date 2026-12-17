@@ -1,6 +1,6 @@
 import type { LobbyGameView } from '@shared/card-selection-contract';
 import type { LobbyPlayerView } from '@shared/lobby-contract';
-import { GameCard } from '@/features/game/ui/components/GameCard';
+import { GameCard } from '@/components/shared/GameCard';
 
 import type { RoundAward } from '../../hooks/use-round-presentation';
 import { RoundAwardCard, SheepImpact } from '../components/round-award-card';

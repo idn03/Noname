@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { LobbyGameView } from '@shared/card-selection-contract';
 import type { LobbyPlayerView } from '@shared/lobby-contract';
 import { Button } from '@/components/shared/Button';
-import { GameCard } from '@/features/game/ui/components/GameCard';
+import { GameCard } from '@/components/shared/GameCard';
 import { HostSelectionActions } from '@/features/game/ui/components/HostSelectionActions';
 
 import { HostChallengeTimer } from '../components/HostChallengeTimer';

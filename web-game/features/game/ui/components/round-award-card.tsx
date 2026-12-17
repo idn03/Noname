@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { RoundAward } from '../../hooks/use-round-presentation';
-import { GameCard } from './GameCard';
+import { GameCard } from '@/components/shared/GameCard';
 
 export function RoundAwardCard({ award }: { award: RoundAward }) {
   const reduced = useReducedMotion();

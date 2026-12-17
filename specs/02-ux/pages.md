@@ -3,6 +3,10 @@
 Visual frame links and shared presentation guidance are in
 [Figma Interface References](figma-references.md).
 
+## Cards
+
+The Card icon on player Home and Lobby opens CardsScreen. Use the same rounded player background frame as Home and Lobby. Place the uppercase THẺ BÀI title and its subtitle at the top, without an on-screen back link. Show the bundled card categories in the same carousel and artwork style as card selection. Pressing a card opens a bottom sheet with that category's challenge list for reading only. The catalog is informational and does not expose a live session subset or selection state.
+
 ## Join
 
 Provide a display-name field and a clear join action. Include a concise overview of the game rules and two clearly labeled options to open the Wolf rules and Sheep rules. Each team rules page explains that team's objective, actions, and relevant scoring at a player-friendly level, without exposing session-specific private game information. Browser back returns to Join from either rules page. Explain validation errors inline or in an accessible status message. A returning player with a valid session proceeds to their current game view without joining twice.
@@ -41,7 +45,7 @@ Sandbox rooms support Playwright Test interface and feature testing. They contai
 
 ## Screens and Shared Components
 
-Screens: HomeScreen (Host and player), LobbyScreen (Host and player), SelectCardScreen (Host and player), ManageGameScreen (Host), GameScreen (player), SheepTeamScreen (player), WolfTeamScreen (player), EndGameScreen (Host and player). Shared components: Button, CardFrame, PlayerNameTag, CardTag.
+Screens: HomeScreen (Host and player), LobbyScreen (Host and player), CardsScreen (player), SelectCardScreen (Host and player), ManageGameScreen (Host), GameScreen (player), SheepTeamScreen (player), WolfTeamScreen (player), EndGameScreen (Host and player). Shared components: Button, CardFrame, PlayerNameTag, CardTag.
 
 ## Gameplay
 
