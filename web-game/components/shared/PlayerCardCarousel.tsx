@@ -6,7 +6,7 @@ import { GameCard } from './GameCard';
 
 interface PlayerCardCarouselProps {
   categories: readonly CardCategoryView[];
-  role: 'wolf' | 'sheep';
+  viewerTeam: 'wolf' | 'sheep';
   activeCategoryId: string;
   initialCategoryId?: string;
   confirmedCategoryId?: string;
@@ -50,7 +50,7 @@ export function PlayerCardCarousel(props: PlayerCardCarouselProps) {
       return <div className={`relative aspect-[.65] shrink-0 basis-[200px] snap-center ${isActive ? 'opacity-100' : 'opacity-[.58]'} transition-opacity duration-[160ms] ease-linear motion-reduce:transition-none [@media(max-height:760px)]:basis-[174px]`} data-category-id={category.id} key={category.id}>
         <GameCard categoryId={category.id} categoryName={category.name} challengeCount={category.challengeCount}
           className={`absolute! inset-0 h-full transition-transform duration-[400ms] ease-out motion-reduce:transition-none ${category.id === props.confirmedCategoryId ? '-translate-y-[12px]' : ''}`}
-          viewerRole={props.role} phase={props.catalog ? 'catalog' : 'selection'} challenges={category.challenges} selectedChallenge={selectedChallenge}
+          viewerRole={props.viewerTeam} phase={props.catalog ? 'catalog' : 'selection'} challenges={category.challenges} selectedChallenge={selectedChallenge}
           isActive={isActive} isDraftSelected={props.draftCategoryId === category.id}
           onSelectCategory={props.catalog ? undefined : () => { props.onFocusCategory?.(category.id); props.onSelectCategory?.(category.id); }}
           onOpenChallengeSheet={() => props.onFocusCategory?.(category.id)}

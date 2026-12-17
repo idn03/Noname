@@ -20,7 +20,7 @@ export function CardsScreen({ categories }: CardsScreenProps) {
         <p className="mt-3 mb-0 font-type-body text-subtitle leading-snug text-white/85">Vuốt để xem thẻ. Chạm vào thẻ để xem danh sách thử thách.</p>
       </header>
       <div className="flex flex-1 items-center">
-        <PlayerCardCarousel categories={categories} role="wolf" catalog activeCategoryId={activeCategoryId}
+        <PlayerCardCarousel categories={categories} viewerTeam="wolf" catalog activeCategoryId={activeCategoryId}
           locked={false} disabled={false} onFocusCategory={setActiveCategoryId} />
       </div>
       <p className="mt-7 mb-0 px-5 text-center font-type-body text-content text-white/75">{categories.length} danh mục thẻ bài</p>
